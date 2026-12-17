@@ -1,0 +1,58 @@
+[package]
+name = "authorleads"
+version = "0.1.6"
+description = "Scrape allauthor.com author profiles for web-design leads"
+authors = ["you"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+# `preserve_order` keeps JSON object key order, which the port needs to emit
+# `field_evidence` / `edited_fields` byte-compatibly with Python's json.dumps.
+serde_json = { version = "1", features = ["preserve_order"] }
+# Pinned to the version `rust_scrapling` (via `rust-scraper`) links against:
+# Cargo forbids two crates from linking the same native `sqlite3`, so both
+# sides must resolve to one `libsqlite3-sys`.
+rusqlite = { version = "0.43", features = ["bundled"] }
+regex = "1"
+# The RUSTScrapling fetch layer, used in-process (the Python sidecar used to
+# shell out to `rust-scraper.exe`).
+rust-scraper = { path = "../rust-scraper" }
+# Timers for the directory retry backoff and the polite fetch throttle (the
+# fetch itself is driven by the library's own runtime).
+tokio = { version = "1", features = ["time", "rt", "macros", "sync"] }
+# OpenAI-compatible POSTs to the local llama.cpp LFM2 router (llm.py /
+# dual_llm.py in Python used urllib).
+reqwest = { version = "0.12", features = ["json"] }
+# URL parsing for `website_search.py`'s `urllib.parse` use (scheme/host/port
+# validation of a user-supplied candidate website).
+url = "2"
+# `base64.urlsafe_b64decode` for unwrapping Bing's `?u=a1<base64url>` result
+# links, and `unicode_normalization::nfkd` for `_words`' NFKD fold.
+base64 = "0.22"
+unicode-normalization = "0.1"
+# sha1 of the fetch URL -> the on-disk HTML/Markdown cache filename.
+sha1 = "0.10"
+# +/- jitter on the robots.txt crawl delay.
+rand = "0.9"
+rust_xlsxwriter = "0.105.0"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+# by default Tauri runs in production mode
+# when `cargo run` is executed
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

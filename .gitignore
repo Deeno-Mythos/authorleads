@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data (scraped HTML cache + SQLite + exported CSV)
+data/
+build/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Node / frontend
+node_modules/
+dist/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/bin/
+src-tauri/gen/schemas/
+
+# Models (large weights)
+models/
+
+# Rust scraper build artifacts
+rust-scraper/target/
+
+# Tool cache
+.impeccable/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

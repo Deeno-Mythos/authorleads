@@ -1,0 +1,511 @@
+{
+  "schema": {
+    "columns": [
+      {
+        "key": "name",
+        "label": "Author Name",
+        "width": 26,
+        "editable": true
+      },
+      {
+        "key": "book_title",
+        "label": "Book Title",
+        "width": 38,
+        "editable": true
+      },
+      {
+        "key": "contact",
+        "label": "Contact",
+        "width": 28,
+        "editable": true
+      },
+      {
+        "key": "web_profiles",
+        "label": "Web_profiles",
+        "width": 44,
+        "editable": true
+      },
+      {
+        "key": "country",
+        "label": "Country",
+        "width": 12,
+        "editable": true
+      },
+      {
+        "key": "state_region",
+        "label": "State / Region",
+        "width": 20,
+        "editable": false
+      },
+      {
+        "key": "website_url",
+        "label": "Website URL",
+        "width": 38,
+        "editable": true
+      },
+      {
+        "key": "website_status",
+        "label": "Site status",
+        "width": 14,
+        "editable": false
+      },
+      {
+        "key": "field_evidence",
+        "label": "Evidence",
+        "width": 58,
+        "editable": false
+      },
+      {
+        "key": "source_url",
+        "label": "Source URL",
+        "width": 40,
+        "editable": false
+      },
+      {
+        "key": "scraped_at",
+        "label": "Scraped At",
+        "width": 24,
+        "editable": false
+      }
+    ],
+    "rows": [
+      {
+        "record": {},
+        "row": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "website_url: not_checked\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: not_checked",
+          "",
+          ""
+        ]
+      },
+      {
+        "record": {
+          "name": "Ada Lovelace",
+          "book_title": "Notes on the Analytical Engine",
+          "email": "ada@writersite.net",
+          "phone": "",
+          "country": "UK",
+          "state_region": "London",
+          "website_url": "https://ada.example.net",
+          "website_status": "reachable",
+          "source_url": "https://allauthor.com/author/ada/",
+          "scraped_at": "2026-01-01T00:00:00",
+          "has_website": 1
+        },
+        "row": [
+          "Ada Lovelace",
+          "Notes on the Analytical Engine",
+          "ada@writersite.net",
+          "",
+          "UK",
+          "London",
+          "https://ada.example.net",
+          "reachable",
+          "website_url: not_checked\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: not_checked",
+          "https://allauthor.com/author/ada/",
+          "2026-01-01T00:00:00"
+        ]
+      },
+      {
+        "record": {
+          "name": "Bea Writer",
+          "phone": "+15551230000",
+          "email": "bea@writersite.net",
+          "instagram": "https://instagram.com/bea",
+          "facebook": "https://facebook.com/bea",
+          "x": "https://instagram.com/bea",
+          "linkedin": "",
+          "has_website": 0,
+          "source_url": "https://allauthor.com/author/bea/"
+        },
+        "row": [
+          "Bea Writer",
+          "",
+          "+15551230000",
+          "https://facebook.com/bea | https://instagram.com/bea",
+          "",
+          "",
+          "",
+          "",
+          "website_url: not_checked\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: not_checked",
+          "https://allauthor.com/author/bea/",
+          ""
+        ]
+      },
+      {
+        "record": {
+          "name": null,
+          "contact": "  ",
+          "web_profiles": "",
+          "field_evidence": {
+            "email": {
+              "status": "found",
+              "checks": [
+                {
+                  "status": "miss",
+                  "method": "profile"
+                },
+                {
+                  "status": "found",
+                  "method": "mailto",
+                  "source_url": "https://x",
+                  "value": "a@b.com"
+                }
+              ]
+            },
+            "phone": {
+              "status": "not_checked"
+            },
+            "website_url": {
+              "status": "unreachable",
+              "checks": []
+            },
+            "contact": {
+              "status": "found",
+              "checks": "garbage"
+            }
+          }
+        },
+        "row": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "website_url: unreachable\nemail: miss | method=profile\nemail: found | method=mailto | https://x | value=a@b.com\nphone: not_checked\nstate_region: not_checked",
+          "",
+          ""
+        ]
+      },
+      {
+        "record": {
+          "name": "Zero Flags",
+          "phone": 0,
+          "email": "",
+          "facebook": "https://facebook.com/zero",
+          "field_evidence": "not json",
+          "has_website": 0
+        },
+        "row": [
+          "Zero Flags",
+          "",
+          "",
+          "https://facebook.com/zero",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "record": {},
+      "contact": "",
+      "web_profiles": "",
+      "email_or_contact": ""
+    },
+    {
+      "record": {
+        "name": "Ada Lovelace",
+        "book_title": "Notes on the Analytical Engine",
+        "email": "ada@writersite.net",
+        "phone": "",
+        "country": "UK",
+        "state_region": "London",
+        "website_url": "https://ada.example.net",
+        "website_status": "reachable",
+        "source_url": "https://allauthor.com/author/ada/",
+        "scraped_at": "2026-01-01T00:00:00",
+        "has_website": 1
+      },
+      "contact": "ada@writersite.net",
+      "web_profiles": "",
+      "email_or_contact": "ada@writersite.net"
+    },
+    {
+      "record": {
+        "name": "Bea Writer",
+        "phone": "+15551230000",
+        "email": "bea@writersite.net",
+        "instagram": "https://instagram.com/bea",
+        "facebook": "https://facebook.com/bea",
+        "x": "https://instagram.com/bea",
+        "linkedin": "",
+        "has_website": 0,
+        "source_url": "https://allauthor.com/author/bea/"
+      },
+      "contact": "+15551230000",
+      "web_profiles": "https://facebook.com/bea | https://instagram.com/bea",
+      "email_or_contact": "bea@writersite.net"
+    },
+    {
+      "record": {
+        "name": null,
+        "contact": "  ",
+        "web_profiles": "",
+        "field_evidence": {
+          "email": {
+            "status": "found",
+            "checks": [
+              {
+                "status": "miss",
+                "method": "profile"
+              },
+              {
+                "status": "found",
+                "method": "mailto",
+                "source_url": "https://x",
+                "value": "a@b.com"
+              }
+            ]
+          },
+          "phone": {
+            "status": "not_checked"
+          },
+          "website_url": {
+            "status": "unreachable",
+            "checks": []
+          },
+          "contact": {
+            "status": "found",
+            "checks": "garbage"
+          }
+        }
+      },
+      "contact": "",
+      "web_profiles": "",
+      "email_or_contact": ""
+    },
+    {
+      "record": {
+        "name": "Zero Flags",
+        "phone": 0,
+        "email": "",
+        "facebook": "https://facebook.com/zero",
+        "field_evidence": "not json",
+        "has_website": 0
+      },
+      "contact": "",
+      "web_profiles": "https://facebook.com/zero",
+      "email_or_contact": "https://facebook.com/zero"
+    }
+  ],
+  "evidence": [
+    {
+      "record": {
+        "field_evidence": {}
+      },
+      "text": "website_url: not_checked\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: not_checked"
+    },
+    {
+      "record": {
+        "field_evidence": "{}"
+      },
+      "text": "website_url: not_checked\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: not_checked"
+    },
+    {
+      "record": {
+        "field_evidence": {
+          "website_url": {
+            "status": "found",
+            "checks": [
+              {
+                "status": "found",
+                "method": "microsite",
+                "value": "https://site",
+                "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "error": "timeout"
+              }
+            ]
+          },
+          "state_region": {
+            "status": "found"
+          }
+        }
+      },
+      "text": "website_url: found | method=microsite | value=https://site | xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | timeout\nemail: not_checked\nphone: not_checked\ncontact: not_checked\nstate_region: found"
+    },
+    {
+      "record": {
+        "field_evidence": [
+          1,
+          2
+        ]
+      },
+      "text": ""
+    },
+    {
+      "record": {
+        "field_evidence": true
+      },
+      "text": ""
+    }
+  ],
+  "filters": [
+    {
+      "country_raw": "United States",
+      "website_url": "https://me.example.net",
+      "country": "USA",
+      "has_website": 1,
+      "is_lead": 1,
+      "skip_reason": ""
+    },
+    {
+      "country_raw": "USA",
+      "website_url": "",
+      "country": "USA",
+      "has_website": 0,
+      "is_lead": 1,
+      "skip_reason": ""
+    },
+    {
+      "country_raw": "united kingdom",
+      "website_url": "https://uk.example.net",
+      "country": "UK",
+      "has_website": 1,
+      "is_lead": 1,
+      "skip_reason": ""
+    },
+    {
+      "country_raw": "",
+      "website_url": "",
+      "country": "UNKNOWN",
+      "has_website": 0,
+      "is_lead": 0,
+      "skip_reason": "country=UNKNOWN"
+    },
+    {
+      "country_raw": "Canada",
+      "website_url": "",
+      "country": "OTHER",
+      "has_website": 0,
+      "is_lead": 0,
+      "skip_reason": "country=OTHER"
+    },
+    {
+      "country_raw": "  England  ",
+      "website_url": "",
+      "country": "UK",
+      "has_website": 0,
+      "is_lead": 1,
+      "skip_reason": ""
+    },
+    {
+      "country_raw": "u.s.a.",
+      "website_url": "https://me.example.net",
+      "country": "USA",
+      "has_website": 1,
+      "is_lead": 1,
+      "skip_reason": ""
+    }
+  ],
+  "phonemail": {
+    "emails": [
+      {
+        "value": "ada@writersite.net",
+        "rejectable": false
+      },
+      {
+        "value": "hello@writersite.net",
+        "rejectable": false
+      },
+      {
+        "value": "contact@writersite.net",
+        "rejectable": false
+      },
+      {
+        "value": "info@writersite.net",
+        "rejectable": false
+      },
+      {
+        "value": "admin@writersite.net",
+        "rejectable": true
+      },
+      {
+        "value": "support@writersite.net",
+        "rejectable": false
+      },
+      {
+        "value": "noreply@writersite.net",
+        "rejectable": true
+      },
+      {
+        "value": "john.doe@example.com",
+        "rejectable": true
+      },
+      {
+        "value": "user@yourdomain.com",
+        "rejectable": true
+      },
+      {
+        "value": "abc@webuzo.com",
+        "rejectable": true
+      },
+      {
+        "value": "0123456789abcdef0123456789abcdef@collector.sentry.io",
+        "rejectable": true
+      },
+      {
+        "value": "42ab7f0e4a6c4a2f8f3d6e5b1c2a3d4e@sentry.io",
+        "rejectable": true
+      },
+      {
+        "value": "name@localhost",
+        "rejectable": true
+      }
+    ],
+    "phones": [
+      {
+        "value": "+15551234567",
+        "filler": true
+      },
+      {
+        "value": "+445551234567",
+        "filler": true
+      },
+      {
+        "value": "+1 555 123 4567",
+        "filler": true
+      },
+      {
+        "value": "555-123-4567",
+        "filler": true
+      },
+      {
+        "value": "4444444444",
+        "filler": true
+      },
+      {
+        "value": "0123456789",
+        "filler": true
+      },
+      {
+        "value": "+12025550143",
+        "filler": false
+      },
+      {
+        "value": "123",
+        "filler": false
+      },
+      {
+        "value": "+14707222222",
+        "filler": false
+      }
+    ]
+  }
+}
